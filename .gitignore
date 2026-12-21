@@ -22,6 +22,7 @@ build.xml
 # Gradle
 .gradle/
 .gradle-user-home/
+app/afwall-release.jks
 
 # Log Files
 *.log

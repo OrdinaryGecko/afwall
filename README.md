@@ -244,10 +244,25 @@ This fork enables AFWall+ features that normally require the donor build or key.
 ./scripts/update-upstream.sh
 ```
 
-Resolve any upstream merge conflicts, then push `beta` to your fork. The Android CI workflow builds
-the APK and uploads it as the `build-artifacts` artifact. You can also start the workflow manually
-from the fork's **Actions → Android CI → Run workflow** page. If upstream changes conflict with this
-fork's feature policy, resolve the conflict before pushing.
+Resolve any upstream merge conflicts, then push `beta` to your fork. Android CI always uploads a
+debug APK. It also signs and uploads a release APK when the signing secrets below are configured.
+You can start the workflow manually from **Actions → Android CI → Run workflow**.
+
+#### One-time GitHub Actions release signing
+
+Create a keystore once and keep a secure backup. From the repository root, run:
+
+```bash
+keytool -genkeypair -v -keystore app/afwall-release.jks \
+  -alias afwall -keyalg RSA -keysize 2048 -validity 10000
+base64 -w 0 app/afwall-release.jks
+```
+
+Add these repository Actions secrets under **Settings → Secrets and variables → Actions**. Paste
+the base64 output as `ANDROID_SIGNING_KEY`, then enter the values chosen during keystore creation
+for `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, and `ANDROID_KEY_PASSWORD`. The key file is
+ignored by Git. Use this same keystore for every future build; changing it prevents Android from
+installing later APKs as updates. Until all four secrets exist, Actions uploads only the debug APK.
 
 
 #### Prerequisites
