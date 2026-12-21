@@ -42,7 +42,7 @@ public class SecurityUtil {
 
     private void deviceCheck() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-            if ((G.isDoKey(context) || isDonate())) {
+            if (G.canUseDonorFeatures(context)) {
                 KeyguardManager keyguardManager = (KeyguardManager) context.getSystemService(Context.KEYGUARD_SERVICE);
                 if (keyguardManager.isKeyguardSecure()) {
                     Intent createConfirmDeviceCredentialIntent = keyguardManager.createConfirmDeviceCredentialIntent(null, null);

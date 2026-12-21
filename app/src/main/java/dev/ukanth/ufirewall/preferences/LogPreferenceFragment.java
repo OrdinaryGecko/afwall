@@ -87,7 +87,7 @@ public class LogPreferenceFragment extends PreferenceFragment {
 
     private void setupLogHostname(Preference showHostName) {
         CheckBoxPreference showHost = (CheckBoxPreference) showHostName;
-        if (G.isDoKey(getActivity()) || G.isDonate()) {
+        if (G.canUseDonorFeatures(getActivity())) {
             showHost.setEnabled(true);
         }
        /* if(!Api.isAFWallAllowed((Context) getActivity())){

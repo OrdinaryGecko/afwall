@@ -21,6 +21,7 @@ build.xml
 
 # Gradle
 .gradle/
+.gradle-user-home/
 
 # Log Files
 *.log

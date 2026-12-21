@@ -237,6 +237,18 @@ AFWall+ is available in **40+ languages** thanks to our community translators:
 
 ### Building from Source
 
+This fork enables AFWall+ features that normally require the donor build or key. To update the
+`beta` branch from the original AFWall+ repository, commit or stash local changes first, then run:
+
+```bash
+./scripts/update-upstream.sh
+```
+
+Resolve any upstream merge conflicts, then push `beta` to your fork. The Android CI workflow builds
+the APK and uploads it as the `build-artifacts` artifact. You can also start the workflow manually
+from the fork's **Actions → Android CI → Run workflow** page. If upstream changes conflict with this
+fork's feature policy, resolve the conflict before pushing.
+
 
 #### Prerequisites
 - Android SDK (API level 21+)

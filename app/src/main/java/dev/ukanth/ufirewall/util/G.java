@@ -407,7 +407,8 @@ public class G extends Application implements Application.ActivityLifecycleCallb
     }
 
     public static boolean canUseDonorFeatures(Context context) {
-        return isDonate() || (context != null && isDoKey(context));
+        // AFWall+ is GPL-3.0; the personal build includes all features without a donor key.
+        return true;
     }
 
     public static boolean isThemeAvailable(String val, Context context) {

@@ -27,7 +27,7 @@ public class UIPreferenceFragment extends PreferenceFragment  implements
 		super.onCreate(savedInstanceState);
 		// Load the preferences from an XML resource
 		addPreferencesFromResource(R.xml.ui_preferences);
-		if ((G.isDoKey(ctx) || isDonate())) {
+		if (G.canUseDonorFeatures(ctx)) {
 			populatePreference(findPreference("default_behavior_allow_mode"), getString(R.string.connection_default_allow), 0);
 			populatePreference(findPreference("default_behavior_block_mode"), getString(R.string.connection_default_block), 1);
 		}

@@ -114,7 +114,7 @@ public class SecPreferenceFragment extends PreferenceFragment implements
         enableDeviceCheckPref = (CheckBoxPreference) pref;
         if (Build.VERSION.SDK_INT >= 21) {
             //only for donate version
-            if ((G.isDoKey(getActivity()) || G.isDonate())) {
+            if (G.canUseDonorFeatures(getActivity())) {
                 Context context = getActivity();
                 if (context != null) {
                     KeyguardManager keyguardManager = (KeyguardManager) context.getSystemService(KEYGUARD_SERVICE);

@@ -180,7 +180,7 @@ public class PackageBroadcast extends BroadcastReceiver {
             Api.recentlyInstalled = new HashSet<>();
         }
         Api.recentlyInstalled.add(pkg);
-        if (G.isDoKey(context) || isDonate()) {
+        if (G.canUseDonorFeatures(context)) {
             Api.setDefaultPermission(context, uid);
         }
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);

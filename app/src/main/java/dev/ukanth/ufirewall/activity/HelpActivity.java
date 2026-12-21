@@ -44,9 +44,6 @@ public class HelpActivity extends AppCompatActivity {
         String version = BuildConfig.VERSION_NAME;
         TextView titleText = findViewById(R.id.afwall_title);
         String versionText = getString(R.string.app_name) + " (v" + version + ")";
-        if (G.isDonate() || G.isDoKey(this)) {
-            versionText = versionText + " (Donate) " + getString(R.string.donate_thanks) + " :)";
-        }
         titleText.setText(versionText);
 
         // the themes tint images (theme attribute "tint"): show the launcher icon in its colors

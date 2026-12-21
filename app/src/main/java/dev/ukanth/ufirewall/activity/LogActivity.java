@@ -160,7 +160,7 @@ public class LogActivity extends AppCompatActivity implements SwipeRefreshLayout
         recyclerView.setHasFixedSize(true);
         recyclerView.setLayoutManager(new LinearLayoutManager(getApplicationContext()));
         recyclerViewAdapter = new LogRecyclerViewAdapter(getApplicationContext(), logData -> {
-            if(G.isDoKey(ctx) || isDonate()) {
+            if (G.canUseDonorFeatures(ctx)) {
                 Intent intent = new Intent(ctx, LogDetailActivity.class);
                 intent.putExtra("DATA",logData.getUid());
                 startActivity(intent);

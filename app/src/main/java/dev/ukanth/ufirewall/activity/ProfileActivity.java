@@ -125,7 +125,7 @@ public class ProfileActivity extends AppCompatActivity {
                 }
                 break;
             case MENU_CLONE:
-                if ((G.isDoKey(getApplicationContext()) || isDonate())) {
+                if (G.canUseDonorFeatures(getApplicationContext())) {
                     ProfileData data = ProfileHelper.getProfileByName(profileName);
                     if(data != null) {
                         String exitingName = data.getName();

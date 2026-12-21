@@ -907,7 +907,7 @@ public class MainActivity extends AppCompatActivity implements AdapterView.OnIte
 
     public void deviceCheck() {
         if (Build.VERSION.SDK_INT >= 21) {
-            if ((G.isDoKey(getApplicationContext()) || isDonate())) {
+            if (G.canUseDonorFeatures(getApplicationContext())) {
                 KeyguardManager keyguardManager = (KeyguardManager) getSystemService(Context.KEYGUARD_SERVICE);
                 if (keyguardManager.isKeyguardSecure()) {
                     Intent createConfirmDeviceCredentialIntent = keyguardManager.createConfirmDeviceCredentialIntent(null, null);
@@ -1339,14 +1339,14 @@ public class MainActivity extends AppCompatActivity implements AdapterView.OnIte
                     .cancelable(false)
                     .items(new String[]{
                             getString(R.string.import_rules),
-                            getString(R.string.import_all) + (G.isDoKey(getApplicationContext()) || isDonate() ? "" : " (" + getString(R.string.donate_only_short) + ")")})
+                            getString(R.string.import_all) + (G.canUseDonorFeatures(getApplicationContext()) ? "" : " (" + getString(R.string.donate_only_short) + ")")})
                     .itemsCallbackSingleChoice(-1, (dialog, view, which, text) -> {
                     switch (which) {
                         case 0:
                             pickImportFile(false);
                             break;
                         case 1:
-                            if (G.isDoKey(getApplicationContext()) || isDonate()) {
+                            if (G.canUseDonorFeatures(getApplicationContext())) {
                                 pickImportFile(true);
                             } else {
                                 Api.donateDialog(MainActivity.this, false);
@@ -1424,14 +1424,14 @@ public class MainActivity extends AppCompatActivity implements AdapterView.OnIte
                     .cancelable(false)
                     .items(new String[]{
                             getString(R.string.export_rules),
-                            getString(R.string.export_all) + (G.isDoKey(getApplicationContext()) || isDonate() ? "" : " (" + getString(R.string.donate_only_short) + ")")})
+                            getString(R.string.export_all) + (G.canUseDonorFeatures(getApplicationContext()) ? "" : " (" + getString(R.string.donate_only_short) + ")")})
                     .itemsCallbackSingleChoice(-1, (dialog, view, which, text) -> {
                         switch (which) {
                             case 0:
                                 Api.exportRulesToFileConfirm(MainActivity.this);
                                 break;
                             case 1:
-                                if (G.isDoKey(getApplicationContext()) || isDonate()) {
+                                if (G.canUseDonorFeatures(getApplicationContext())) {
                                     Api.exportAllPreferencesToFileConfirm(MainActivity.this);
                                 } else {
                                     showExportAllWarningDialog();
